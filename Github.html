@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Task Terminal</title>
+    <style>
+        /* CSS Variables for Neon Theming */
+        :root {
+            --bg-color: #050505;
+            --primary-color: #00ffff; /* Cyan */
+            --secondary-color: #ff00ff; /* Magenta */
+            --text-color: #e0e0e0;
+            --panel-bg: rgba(10, 25, 47, 0.6);
+        }
+
+        /* Base Body Styling with Grid Background */
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 25px 25px;
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Main App Container (Glassmorphism) */
+        .app-container {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(0, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 8px;
+            width: 450px;
+            max-width: 90%;
+            position: relative;
+        }
+
+        /* Decorative Corner Accents */
+        .app-container::before, .app-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .app-container::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .app-container::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        /* Header Styling */
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+            letter-spacing: 3px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        /* Input Area Layout */
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* Futuristic Text Input */
+        input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: box-shadow 0.3s ease, background 0.3s ease;
+        }
+        input:focus {
+            box-shadow: 0 10px 15px -5px rgba(0, 255, 255, 0.3);
+            background: rgba(0, 255, 255, 0.05);
+        }
+        input::placeholder {
+            color: rgba(0, 255, 255, 0.3);
+        }
+
+        /* Neon Buttons */
+        button {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        button:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* List Styling & Custom Scrollbar */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        ul::-webkit-scrollbar { width: 4px; }
+        ul::-webkit-scrollbar-track { background: rgba(0, 255, 255, 0.05); }
+        ul::-webkit-scrollbar-thumb { background: var(--primary-color); }
+
+        /* Individual Task Items */
+        li {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 3px solid var(--secondary-color);
+            margin-bottom: 12px;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+        }
+        li:hover {
+            border-left-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        li.completed .task-text {
+            text-decoration: line-through;
+            opacity: 0.4;
+        }
+        .task-text {
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+            padding-right: 15px;
+        }
+
+        /* Delete Button (Danger/Magenta) */
+        .delete-btn {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        .delete-btn:hover {
+            background: var(--secondary-color);
+            color: var(--text-color);
+            box-shadow: 0 0 15px var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(30px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>SYS.TASKS</h1>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter new directive..." autocomplete="off">
+            <button id="addBtn">EXECUTE</button>
+        </div>
+        <ul id="taskList">
+            </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const taskInput = document.getElementById('taskInput');
+            const addBtn = document.getElementById('addBtn');
+            const taskList = document.getElementById('taskList');
+
+            // Function to add a new task
+            function addTask() {
+                const text = taskInput.value.trim();
+                if (text === '') return; // Prevent empty tasks
+
+                // Create list item
+                const li = document.createElement('li');
+
+                // Create text container
+                const span = document.createElement('span');
+                span.className = 'task-text';
+                span.textContent = text;
+                
+                // Toggle completion status on click
+                span.addEventListener('click', () => {
+                    li.classList.toggle('completed');
+                });
+
+                // Create delete button
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = 'DEL';
+                
+                // Handle deletion with animation
+                delBtn.addEventListener('click', () => {
+                    li.style.animation = 'fadeOut 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards';
+                    setTimeout(() => li.remove(), 300); // Wait for animation to finish
+                });
+
+                // Assemble and append
+                li.appendChild(span);
+                li.appendChild(delBtn);
+                taskList.prepend(li); // Adds new tasks to the top
+
+                // Reset input
+                taskInput.value = '';
+                taskInput.focus();
+            }
+
+            // Event Listeners
+            addBtn.addEventListener('click', addTask);
+            
+            taskInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
